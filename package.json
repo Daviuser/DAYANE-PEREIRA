@@ -1,0 +1,9 @@
+{
+  "name": "dayane-pereira-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de Dayane Pereira - Medicina Veterinária aplicada à Avicultura",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000"
+  }
+}
