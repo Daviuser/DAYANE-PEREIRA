@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),T=(a,f)=>a.map(f).join("");
 const wa="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(CONFIG.mensagem);
 document.querySelectorAll(".wal").forEach(a=>a.href=wa);
 $("#k1").textContent="Medicina Veterinária aplicada à Avicultura";
-$("#h1").innerHTML=CONFIG.nome+"<small>Ciência, cuidado e dedicação à saúde das aves.</small>";
+$("#h1").innerHTML=CONFIG.nome.replace(" ","<br>")+"<small>Ciência, cuidado e dedicação à saúde das aves.</small>";
 $("#lead").textContent="Atuação veterinária voltada à saúde, sanidade e bem-estar das aves, contribuindo para uma produção mais segura e responsável.";
 $("#sw").innerHTML='<b style="grid-area:1/1;font-weight:800;visibility:hidden;height:0">&nbsp;</b>'+T(CONFIG.palavras,(w,i)=>`<span class="${i?"":"on"}">Compromisso com ${/^[A-ZÀ-Ú]/.test(w)&&["Saúde","Sanidade","Avicultura"].includes(w)?"a":"o"} ${w}</span>`).replace(/Compromisso com (a|o) /g,(m,x)=>"Compromisso com "+(x==="a"?"a ":"o "));
 $("#bio").textContent=CONFIG.bio;
@@ -29,3 +29,7 @@ const hd=$("#hd");addEventListener("scroll",()=>hd.classList.toggle("s",scrollY>
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+/* galeria: lightbox */
+const lb=document.createElement("dialog");lb.className="lb";lb.innerHTML='<button aria-label="Fechar imagem">&times;</button><img alt="">';document.body.append(lb);
+document.querySelectorAll(".gg figure").forEach(f=>{f.tabIndex=0;f.setAttribute("role","button");const o=()=>{const i=f.querySelector("img"),v=lb.querySelector("img");v.src=i.src;v.alt=i.alt;lb.showModal()};f.onclick=o;f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o()}}});
+lb.onclick=()=>lb.close();
